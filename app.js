@@ -157,9 +157,13 @@ function renderChecklist() {
     a.label.localeCompare(b.label, "fr")
   );
 
+  renderFilterCats(new Set(currentItems.map((i) => i.cat)));
+
+  let visible = 0;
   CATEGORY_ORDER.forEach((cat) => {
-    const items = currentItems.filter((i) => i.cat === cat);
+    const items = currentItems.filter((i) => i.cat === cat && itemMatchesFilter(i));
     if (items.length === 0) return;
+    visible += items.length;
 
     const block = document.createElement("div");
     block.className = "category";
@@ -172,6 +176,7 @@ function renderChecklist() {
     container.appendChild(block);
   });
 
+  document.getElementById("no-result").hidden = visible > 0;
   updateProgress();
 }
 
@@ -279,12 +284,230 @@ function copyList() {
   );
 }
 
+/* ===== Filtre de la check-list ===== */
+const checklistFilter = { query: "", cat: "all" };
+
+function itemMatchesFilter(item) {
+  if (checklistFilter.cat !== "all" && item.cat !== checklistFilter.cat) return false;
+  if (checklistFilter.query) {
+    const haystack = (item.label + " " + item.note).toLowerCase();
+    return checklistFilter.query
+      .toLowerCase()
+      .split(/\s+/)
+      .every((word) => haystack.includes(word));
+  }
+  return true;
+}
+
+function renderFilterCats(presentCats) {
+  const container = document.getElementById("filter-cats");
+  container.textContent = "";
+  const options = [{ id: "all", label: "Tout" }]
+    .concat(CATEGORY_ORDER
+      .filter((c) => presentCats.has(c))
+      .map((c) => ({ id: c, label: `${CATEGORIES[c].icon} ${CATEGORIES[c].label}` })));
+  options.forEach((opt) => {
+    const chip = document.createElement("div");
+    chip.className = "chip small" + (checklistFilter.cat === opt.id ? " selected" : "");
+    chip.textContent = opt.label;
+    chip.setAttribute("role", "button");
+    chip.tabIndex = 0;
+    chip.addEventListener("click", () => {
+      checklistFilter.cat = opt.id;
+      renderFilterCats(presentCats);
+      renderChecklist();
+    });
+    chip.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        chip.click();
+      }
+    });
+    container.appendChild(chip);
+  });
+}
+
+/* ===== Onglet Nourriture ===== */
+function renderEquipment(savedEquipment) {
+  const container = document.getElementById("equipment");
+  COOKING_EQUIPMENT.forEach((eq) => {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.dataset.id = eq.id;
+    chip.textContent = eq.label;
+    chip.setAttribute("role", "button");
+    chip.tabIndex = 0;
+    if ((savedEquipment || []).includes(eq.id)) chip.classList.add("selected");
+    chip.addEventListener("click", () => chip.classList.toggle("selected"));
+    chip.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); chip.classList.toggle("selected"); }
+    });
+    container.appendChild(chip);
+  });
+}
+
+function loadFoodInputs() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY + ".food");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveFoodInputs(inputs) {
+  localStorage.setItem(STORAGE_KEY + ".food", JSON.stringify(inputs));
+}
+
+function clampInt(id, min, max) {
+  const value = parseInt(document.getElementById(id).value, 10);
+  return isNaN(value) ? 0 : Math.min(max, Math.max(min, value));
+}
+
+function getFoodInputs() {
+  const people = clampInt("nb-people", 1, 20) || 1;
+  return {
+    people,
+    meals: {
+      pdj: clampInt("nb-pdj", 0, 21),
+      midi: clampInt("nb-midi", 0, 21),
+      soir: clampInt("nb-soir", 0, 21),
+    },
+    equipment: [...document.querySelectorAll("#equipment .chip.selected")].map((el) => el.dataset.id),
+  };
+}
+
+const equipmentLabel = (id) => (COOKING_EQUIPMENT.find((eq) => eq.id === id) || { label: id }).label;
+
+function generateFood() {
+  const inputs = getFoodInputs();
+  if (inputs.meals.pdj + inputs.meals.midi + inputs.meals.soir === 0) {
+    alert("Indiquez au moins un repas (petit-déjeuner, midi ou soir).");
+    return;
+  }
+  saveFoodInputs(inputs);
+
+  const { plan, shopping } = planMeals(inputs);
+  const planEl = document.getElementById("meal-plan");
+  planEl.textContent = "";
+
+  let globalIndex = 0;
+  plan.forEach((slot) => {
+    const card = document.createElement("div");
+    card.className = "meal-card";
+
+    const h = document.createElement("h3");
+    h.textContent = slot.label + " ";
+    const count = document.createElement("span");
+    count.className = "meal-count";
+    count.textContent = `(${slot.count} pour ${inputs.people} personne${inputs.people > 1 ? "s" : ""})`;
+    h.appendChild(count);
+    card.appendChild(h);
+
+    if (slot.recipes.length === 0) {
+      const line = document.createElement("div");
+      line.className = "meal-line";
+      line.textContent = "Aucune recette disponible : ajoutez du matériel de cuisson ou choisissez d'autres repas.";
+      card.appendChild(line);
+    } else {
+      slot.recipes.forEach((recipe, i) => {
+        globalIndex++;
+        const line = document.createElement("div");
+        line.className = "meal-line";
+        const when = document.createElement("span");
+        when.className = "when";
+        when.textContent = `Repas ${globalIndex}`;
+        line.appendChild(when);
+        line.appendChild(document.createTextNode(recipe.name));
+        card.appendChild(line);
+      });
+    }
+    planEl.appendChild(card);
+  });
+
+  const listEl = document.getElementById("shopping-list");
+  listEl.textContent = "";
+  shopping.sort((a, b) => a.label.localeCompare(b.label, "fr"));
+  shopping.forEach((entry) => {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = entry.label;
+    const qty = document.createElement("span");
+    qty.className = "qty";
+    qty.textContent = formatAmount(entry);
+    li.append(name, qty);
+    listEl.appendChild(li);
+  });
+
+  document.getElementById("shopping-context").textContent =
+    `(pour ${inputs.people} personne${inputs.people > 1 ? "s" : ""})`;
+
+  const hintsEl = document.getElementById("equipment-hints");
+  const hints = equipmentHints(inputs.equipment);
+  hintsEl.textContent = "";
+  if (hints.length > 0) {
+    hintsEl.hidden = false;
+    const strong = document.createElement("strong");
+    strong.textContent = "💡 Envie de plus de choix ?";
+    hintsEl.appendChild(strong);
+    const ul = document.createElement("ul");
+    hints.forEach((hint) => {
+      const li = document.createElement("li");
+      const labels = hint.missing.map(equipmentLabel).join(" + ");
+      const names = hint.recipes.slice(0, 3).join(", ");
+      li.textContent = `Avec ${labels} : +${hint.recipes.length} recette${hint.recipes.length > 1 ? "s" : ""} (${names}${hint.recipes.length > 3 ? "…" : ""})`;
+      ul.appendChild(li);
+    });
+    hintsEl.appendChild(ul);
+  } else {
+    hintsEl.hidden = true;
+  }
+
+  document.getElementById("food-result").hidden = false;
+  document.getElementById("food-result").scrollIntoView({ behavior: "smooth" });
+}
+
+function copyShoppingList() {
+  const people = getFoodInputs().people;
+  const lines = [`Liste de courses (${people} personne${people > 1 ? "s" : ""})`, ""];
+  document.querySelectorAll("#shopping-list li").forEach((li) => {
+    lines.push(`- ${li.firstChild.textContent} : ${li.lastChild.textContent}`);
+  });
+  navigator.clipboard.writeText(lines.join("\n")).then(
+    () => alert("Liste de courses copiée dans le presse-papiers."),
+    () => alert("Copie impossible dans ce navigateur.")
+  );
+}
+
 /* ===== Initialisation ===== */
 document.addEventListener("DOMContentLoaded", () => {
   const saved = loadState();
   renderForm(saved);
 
+  document.querySelectorAll(".tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
+      document.getElementById("tab-checklist").hidden = btn.dataset.tab !== "checklist";
+      document.getElementById("tab-food").hidden = btn.dataset.tab !== "food";
+    });
+  });
+
+  const savedFood = loadFoodInputs();
+  renderEquipment(savedFood ? savedFood.equipment : []);
+  if (savedFood) {
+    document.getElementById("nb-people").value = savedFood.people;
+    document.getElementById("nb-pdj").value = savedFood.meals.pdj;
+    document.getElementById("nb-midi").value = savedFood.meals.midi;
+    document.getElementById("nb-soir").value = savedFood.meals.soir;
+  }
+
   document.getElementById("generate").addEventListener("click", generate);
+  document.getElementById("generate-food").addEventListener("click", generateFood);
+
+  document.getElementById("filter-search").addEventListener("input", (e) => {
+    checklistFilter.query = e.target.value.trim();
+    if (!document.getElementById("checklist-section").hidden) renderChecklist();
+  });
   document.getElementById("add-item").addEventListener("click", addCustomItem);
   document.getElementById("add-label").addEventListener("keydown", (e) => {
     if (e.key === "Enter") addCustomItem();
@@ -292,6 +515,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("restore-defaults").addEventListener("click", restoreDefaults);
   document.getElementById("copy-list").addEventListener("click", copyList);
   document.getElementById("print").addEventListener("click", () => window.print());
+  document.getElementById("copy-shopping").addEventListener("click", copyShoppingList);
+  document.getElementById("print-food").addEventListener("click", () => window.print());
   document.getElementById("new-trip").addEventListener("click", () => {
     document.getElementById("checklist-section").hidden = true;
     document.getElementById("form-section").scrollIntoView({ behavior: "smooth" });

@@ -125,6 +125,11 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   transition: width 0.25s ease;
 }
 
+.filter-block { margin: 14px 0 4px; display: grid; gap: 10px; }
+.filter-block input[type="text"] { padding: 9px 12px; }
+
+.chip.small { padding: 5px 11px; font-size: 0.85rem; }
+
 .category { margin-top: 18px; }
 .category h3 {
   display: flex;
@@ -183,8 +188,83 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0
   .card { padding: 16px; }
 }
 
+.tabs {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+}
+
+.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.meals-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.meal-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+
+.meal-card h3 { margin: 0 0 6px; color: var(--accent-dark); }
+.meal-card .meal-count { color: var(--muted); font-weight: 400; font-size: 0.85em; }
+
+.meal-line { padding: 6px 0; border-bottom: 1px solid #eef1f5; }
+.meal-line:last-child { border-bottom: none; }
+.meal-line .when { color: var(--muted); font-size: 0.85em; margin-right: 6px; }
+
+.shopping-title { margin-top: 24px; }
+.note-people { color: var(--muted); font-weight: 400; font-size: 0.85em; }
+
+.shopping-list { list-style: none; padding: 0; margin: 0; }
+.shopping-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 6px;
+  border-bottom: 1px solid #eef1f5;
+}
+.shopping-list .qty { color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
+
+.hints {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #f0f7f3;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: var(--accent-dark);
+}
+.hints ul { margin: 6px 0 0; padding-left: 18px; }
+
+@media (max-width: 560px) {
+  .meals-grid { grid-template-columns: 1fr; }
+}
+
 @media print {
-  header, footer, #form-section, .checklist-header .actions, .add-block, .reset-block, .progress-block { display: none !important; }
+  header, footer, .tabs, #form-section, #food-form, .checklist-header .actions, .add-block, .reset-block, .progress-block { display: none !important; }
   body { background: #fff; }
   main { margin: 0; max-width: none; }
   .card { border: none; box-shadow: none; padding: 0; }
