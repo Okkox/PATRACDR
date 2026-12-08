@@ -485,6 +485,214 @@ function copyShoppingList() {
   );
 }
 
+/* ===== Onglet Véhicule ===== */
+const VEHICLE_STATE_KEY = STORAGE_KEY + ".vehicle";
+
+const vstate = { removedLabels: [], customItems: [] };
+let currentVehicleItems = [];
+
+function loadVehicleState() {
+  try {
+    const raw = localStorage.getItem(VEHICLE_STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.removedLabels)) vstate.removedLabels = parsed.removedLabels;
+      if (Array.isArray(parsed.customItems)) vstate.customItems = parsed.customItems;
+    }
+    const inputs = localStorage.getItem(VEHICLE_STATE_KEY + ".inputs");
+    return inputs ? JSON.parse(inputs) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveVehicleState() {
+  localStorage.setItem(VEHICLE_STATE_KEY, JSON.stringify(vstate));
+}
+
+function saveVehicleInputs(inputs) {
+  localStorage.setItem(VEHICLE_STATE_KEY + ".inputs", JSON.stringify(inputs));
+}
+
+function selectedVehicleContexts() {
+  return [...document.querySelectorAll("#vehicle-contexts .chip.selected")].map((el) => el.dataset.id);
+}
+
+function renderVehicleForm(saved) {
+  const container = document.getElementById("vehicle-contexts");
+  VEHICLE_CONTEXTS.forEach((c) => {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.dataset.id = c.id;
+    setIconLabel(chip, c.icon, c.label);
+    chip.setAttribute("role", "button");
+    chip.tabIndex = 0;
+    if ((saved ? saved.contexts : []).includes(c.id)) chip.classList.add("selected");
+    chip.addEventListener("click", () => chip.classList.toggle("selected"));
+    chip.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); chip.classList.toggle("selected"); }
+    });
+    container.appendChild(chip);
+  });
+
+  const catEl = document.getElementById("vehicle-add-category");
+  VEHICLE_CATEGORY_ORDER.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = VEHICLE_CATEGORIES[c].label;
+    catEl.appendChild(opt);
+  });
+}
+
+function generateVehicle() {
+  const inputs = { contexts: selectedVehicleContexts() };
+  saveVehicleInputs(inputs);
+
+  const base = buildVehicleChecklist(inputs);
+  const removed = new Set(vstate.removedLabels.map((l) => l.toLowerCase()));
+  currentVehicleItems = base
+    .filter((i) => !removed.has(i.label.toLowerCase()))
+    .map((i) => ({ ...i, checked: false, custom: false }));
+  vstate.customItems.forEach((i) => {
+    if (!removed.has(i.label.toLowerCase())) {
+      currentVehicleItems.push({ ...i, checked: false, custom: true });
+    }
+  });
+
+  document.getElementById("vehicle-result").hidden = false;
+  renderVehicleChecklist();
+  document.getElementById("vehicle-result").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderVehicleChecklist() {
+  const container = document.getElementById("vehicle-checklist");
+  container.textContent = "";
+  currentVehicleItems.sort((a, b) =>
+    VEHICLE_CATEGORY_ORDER.indexOf(a.cat) - VEHICLE_CATEGORY_ORDER.indexOf(b.cat) ||
+    a.label.localeCompare(b.label, "fr")
+  );
+
+  let visible = 0;
+  VEHICLE_CATEGORY_ORDER.forEach((cat) => {
+    const items = currentVehicleItems.filter((i) => i.cat === cat);
+    if (items.length === 0) return;
+    visible += items.length;
+
+    const block = document.createElement("div");
+    block.className = "category";
+
+    const h = document.createElement("h3");
+    setIconLabel(h, VEHICLE_CATEGORIES[cat].icon, VEHICLE_CATEGORIES[cat].label);
+    block.appendChild(h);
+
+    items.forEach((item) => block.appendChild(renderVehicleItemRow(item)));
+    container.appendChild(block);
+  });
+
+  document.getElementById("vehicle-no-result").hidden = visible > 0;
+  updateVehicleProgress();
+}
+
+function renderVehicleItemRow(item) {
+  const row = document.createElement("div");
+  row.className = "item-row" + (item.checked ? " checked" : "");
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = item.checked;
+  checkbox.id = "v-item-" + slug(item.label);
+
+  const label = document.createElement("label");
+  label.className = "item-label";
+  label.htmlFor = checkbox.id;
+  label.textContent = item.label;
+  if (item.note) {
+    const note = document.createElement("span");
+    note.className = "note";
+    note.textContent = ` — ${item.note}`;
+    label.appendChild(note);
+  }
+
+  const remove = document.createElement("button");
+  remove.className = "item-remove";
+  remove.type = "button";
+  remove.title = item.custom ? "Supprimer définitivement" : "Retirer de cette liste";
+  remove.innerHTML = icon("x");
+  remove.setAttribute("aria-label", `Retirer ${item.label}`);
+  remove.addEventListener("click", () => removeVehicleItem(item));
+
+  checkbox.addEventListener("change", () => {
+    item.checked = checkbox.checked;
+    row.classList.toggle("checked", item.checked);
+    updateVehicleProgress();
+  });
+
+  row.append(checkbox, label, remove);
+  return row;
+}
+
+function updateVehicleProgress() {
+  const total = currentVehicleItems.length;
+  const done = currentVehicleItems.filter((i) => i.checked).length;
+  document.getElementById("vehicle-progress-count").textContent = `${done}/${total} coché${done > 1 ? "s" : ""}`;
+  document.getElementById("vehicle-progress-fill").style.width = total ? `${(done / total) * 100}%` : "0%";
+  document.getElementById("vehicle-progress-message").hidden = !(total > 0 && done === total);
+}
+
+function removeVehicleItem(item) {
+  currentVehicleItems = currentVehicleItems.filter((i) => i !== item);
+  if (!item.custom) {
+    vstate.removedLabels.push(item.label);
+    saveVehicleState();
+  } else {
+    vstate.customItems = vstate.customItems.filter((i) => i.label !== item.label);
+    saveVehicleState();
+  }
+  renderVehicleChecklist();
+}
+
+function addVehicleCustomItem() {
+  const labelInput = document.getElementById("vehicle-add-label");
+  const label = labelInput.value.trim();
+  if (!label) {
+    labelInput.focus();
+    return;
+  }
+  if (currentVehicleItems.some((i) => i.label.toLowerCase() === label.toLowerCase())) {
+    alert("Cet objet est déjà dans la liste véhicule.");
+    return;
+  }
+  const item = { cat: document.getElementById("vehicle-add-category").value, label };
+  currentVehicleItems.push({ ...item, checked: false, custom: true });
+  vstate.customItems.push(item);
+  saveVehicleState();
+  labelInput.value = "";
+  renderVehicleChecklist();
+}
+
+function restoreVehicleDefaults() {
+  if (!confirm("Rétablir la liste véhicule par défaut ? Vos ajouts et retraits personnalisés seront effacés.")) return;
+  vstate.removedLabels = [];
+  vstate.customItems = [];
+  saveVehicleState();
+  generateVehicle();
+}
+
+function copyVehicleList() {
+  const lines = [];
+  VEHICLE_CATEGORY_ORDER.forEach((cat) => {
+    const items = currentVehicleItems.filter((i) => i.cat === cat);
+    if (!items.length) return;
+    lines.push(VEHICLE_CATEGORIES[cat].label);
+    items.forEach((i) => lines.push(`  [${i.checked ? "x" : " "}] ${i.label}`));
+    lines.push("");
+  });
+  navigator.clipboard.writeText(lines.join("\n")).then(
+    () => alert("Liste véhicule copiée dans le presse-papiers."),
+    () => alert("Copie impossible dans ce navigateur.")
+  );
+}
+
 /* ===== Initialisation ===== */
 document.addEventListener("DOMContentLoaded", () => {
   const saved = loadState();
@@ -493,8 +701,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("tab-checklist").hidden = btn.dataset.tab !== "checklist";
-      document.getElementById("tab-food").hidden = btn.dataset.tab !== "food";
+      ["checklist", "food", "vehicle"].forEach((name) => {
+        document.getElementById("tab-" + name).hidden = btn.dataset.tab !== name;
+      });
     });
   });
 
@@ -509,6 +718,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("generate").addEventListener("click", generate);
   document.getElementById("generate-food").addEventListener("click", generateFood);
+
+  const savedVehicle = loadVehicleState();
+  renderVehicleForm(savedVehicle);
+  document.getElementById("generate-vehicle").addEventListener("click", generateVehicle);
+  document.getElementById("vehicle-add-item").addEventListener("click", addVehicleCustomItem);
+  document.getElementById("vehicle-add-label").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addVehicleCustomItem();
+  });
+  document.getElementById("restore-vehicle-defaults").addEventListener("click", restoreVehicleDefaults);
+  document.getElementById("copy-vehicle").addEventListener("click", copyVehicleList);
+  document.getElementById("print-vehicle").addEventListener("click", () => window.print());
 
   document.getElementById("filter-search").addEventListener("input", (e) => {
     checklistFilter.query = e.target.value.trim();
@@ -529,4 +749,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (saved && (saved.activities || []).length > 0) generate();
+  if (savedVehicle) generateVehicle();
 });

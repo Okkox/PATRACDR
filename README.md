@@ -31,6 +31,13 @@ Second onglet dédié aux repas :
 
 Tout le contenu repas (recettes, équipement, quantités) est dans `food.js`.
 
+## Onglet Véhicule
+
+Troisième onglet dédié à la voiture et au trajet (`vehicle.js`) :
+- **Liste de base permanente** : documents (permis, carte grise, assurance, contrôle technique), sécurité obligatoire (gilets, triangle, roue de secours, câbles de démarrage…), vérifications d'entretien et petit confort.
+- **Contextes du trajet** (choix multiples) : **Hiver / montagne** (chaînes, grattoir, lave-glace antigel, booster de démarrage…), **Long trajet** (pauses, itinéraire, collations…), **Transport de matériel** (barres de toit, porte-skis/vélos, arrimage, plaque répéteur…).
+- Personnalisation identique à la check-list : cocher, ajouter, retirer, tout est mémorisé (localStorage) ; copie presse-papiers et impression dédiées.
+
 ## Utilisation
 
 Ouvrir `index.html` dans un navigateur — y compris hors ligne et sur mobile. Aucune installation nécessaire.

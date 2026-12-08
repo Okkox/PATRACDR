@@ -14,6 +14,10 @@ const ICONS = {
   refresh: '<svg class="icon" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-7.5-7.5c3 0 5.6 1.7 6.8 4.3"/><path d="M19.5 4v5h-5"/></svg>',
   cart: '<svg class="icon" viewBox="0 0 24 24"><path d="M3 4h2.5l2.4 10.5h9.6l2.5-8H6.5"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg>',
   x: '<svg class="icon" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+  warning: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 10v4.5"/><path d="M12 17.2h.01"/></svg>',
+  chain: '<svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.2"/><circle cx="16" cy="12" r="4.2"/></svg>',
+  wrench: '<svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  road: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 21L9.5 3M20 21L14.5 3"/><path d="M12 7v2M12 12v2M12 17v2"/></svg>',
 
   /* Catégories */
   shirt: '<svg class="icon" viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 4 4-2.5 2v11h-11V9L4 7l4-4z"/></svg>',
