@@ -9,6 +9,12 @@ const state = {
 
 let currentItems = [];
 
+/* Contenu d'une chip/ligne : icône SVG fine + libellé texte */
+function setIconLabel(el, iconName, text) {
+  el.innerHTML = icon(iconName);
+  el.appendChild(document.createTextNode(text));
+}
+
 /* ===== Persistance des personnalisations ===== */
 function loadState() {
   try {
@@ -48,7 +54,7 @@ function renderForm(saved) {
     const chip = document.createElement("div");
     chip.className = "chip";
     chip.dataset.id = id;
-    chip.textContent = `${a.icon} ${a.label}`;
+    setIconLabel(chip, a.icon, a.label);
     chip.setAttribute("role", "button");
     chip.tabIndex = 0;
     chip.addEventListener("click", () => chip.classList.toggle("selected"));
@@ -63,7 +69,7 @@ function renderForm(saved) {
     const chip = document.createElement("div");
     chip.className = "chip";
     chip.dataset.id = w.id;
-    chip.textContent = w.label;
+    setIconLabel(chip, w.icon, w.label);
     chip.setAttribute("role", "button");
     chip.tabIndex = 0;
     chip.addEventListener("click", () => chip.classList.toggle("selected"));
@@ -93,7 +99,7 @@ function renderForm(saved) {
   CATEGORY_ORDER.forEach((c) => {
     const opt = document.createElement("option");
     opt.value = c;
-    opt.textContent = `${CATEGORIES[c].icon} ${CATEGORIES[c].label}`;
+    opt.textContent = CATEGORIES[c].label;
     catEl.appendChild(opt);
   });
 
@@ -169,7 +175,7 @@ function renderChecklist() {
     block.className = "category";
 
     const h = document.createElement("h3");
-    h.textContent = `${CATEGORIES[cat].icon} ${CATEGORIES[cat].label}`;
+    setIconLabel(h, CATEGORIES[cat].icon, CATEGORIES[cat].label);
     block.appendChild(h);
 
     items.forEach((item) => block.appendChild(renderItemRow(item)));
@@ -204,7 +210,7 @@ function renderItemRow(item) {
   remove.className = "item-remove";
   remove.type = "button";
   remove.title = item.custom ? "Supprimer définitivement" : "Retirer de cette liste";
-  remove.textContent = "✕";
+  remove.innerHTML = icon("x");
   remove.setAttribute("aria-label", `Retirer ${item.label}`);
   remove.addEventListener("click", () => removeItem(item));
 
@@ -274,7 +280,7 @@ function copyList() {
   CATEGORY_ORDER.forEach((cat) => {
     const items = currentItems.filter((i) => i.cat === cat);
     if (!items.length) return;
-    lines.push(`${CATEGORIES[cat].icon} ${CATEGORIES[cat].label}`);
+    lines.push(CATEGORIES[cat].label);
     items.forEach((i) => lines.push(`  [${i.checked ? "x" : " "}] ${i.label}`));
     lines.push("");
   });
@@ -302,14 +308,14 @@ function itemMatchesFilter(item) {
 function renderFilterCats(presentCats) {
   const container = document.getElementById("filter-cats");
   container.textContent = "";
-  const options = [{ id: "all", label: "Tout" }]
+  const options = [{ id: "all", label: "Tout", icon: null }]
     .concat(CATEGORY_ORDER
       .filter((c) => presentCats.has(c))
-      .map((c) => ({ id: c, label: `${CATEGORIES[c].icon} ${CATEGORIES[c].label}` })));
+      .map((c) => ({ id: c, label: CATEGORIES[c].label, icon: CATEGORIES[c].icon })));
   options.forEach((opt) => {
     const chip = document.createElement("div");
     chip.className = "chip small" + (checklistFilter.cat === opt.id ? " selected" : "");
-    chip.textContent = opt.label;
+    setIconLabel(chip, opt.icon, opt.label);
     chip.setAttribute("role", "button");
     chip.tabIndex = 0;
     chip.addEventListener("click", () => {
@@ -334,7 +340,7 @@ function renderEquipment(savedEquipment) {
     const chip = document.createElement("div");
     chip.className = "chip";
     chip.dataset.id = eq.id;
-    chip.textContent = eq.label;
+    setIconLabel(chip, eq.icon, eq.label);
     chip.setAttribute("role", "button");
     chip.tabIndex = 0;
     if ((savedEquipment || []).includes(eq.id)) chip.classList.add("selected");
@@ -448,7 +454,7 @@ function generateFood() {
   if (hints.length > 0) {
     hintsEl.hidden = false;
     const strong = document.createElement("strong");
-    strong.textContent = "💡 Envie de plus de choix ?";
+    setIconLabel(strong, "bulb", "Envie de plus de choix ?");
     hintsEl.appendChild(strong);
     const ul = document.createElement("ul");
     hints.forEach((hint) => {

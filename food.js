@@ -2,21 +2,21 @@
 
 /* ===== Équipement de cuisson ===== */
 const COOKING_EQUIPMENT = [
-  { id: "rechaud",    label: "🔥 Réchaud (gaz / essence)" },
-  { id: "popote",     label: "🍳 Popote / casserole" },
-  { id: "poele",      label: "🥘 Poêle" },
-  { id: "bouilloire", label: "🫖 Bouilloire / théière" },
-  { id: "feu_bois",   label: "🪵 Feu de bois (si autorisé)" },
-  { id: "barbecue",   label: "🍖 Barbecue / grill" },
-  { id: "glaciere",   label: "🧊 Glacière / sac isotherme" },
-  { id: "thermos",    label: "🫙 Thermos" },
-  { id: "plaques",         label: "🏠 Plaques de cuisson (appartement)" },
-  { id: "four",            label: "🏠 Four (appartement)" },
-  { id: "micro_ondes",     label: "🏠 Micro-ondes (appartement)" },
-  { id: "frigo",           label: "🏠 Réfrigérateur (appartement)" },
-  { id: "appareil_raclette", label: "🧀 Appareil à raclette" },
-  { id: "appareil_fondue",   label: "🧀 Appareil à fondue" },
-  { id: "cafetiere",       label: "☕ Cafetière / bouilloire électrique" },
+  { id: "rechaud",    label: "Réchaud (gaz / essence)", icon: "stove" },
+  { id: "popote",     label: "Popote / casserole", icon: "pot" },
+  { id: "poele",      label: "Poêle", icon: "pan" },
+  { id: "bouilloire", label: "Bouilloire / théière", icon: "kettle" },
+  { id: "feu_bois",   label: "Feu de bois (si autorisé)", icon: "fire" },
+  { id: "barbecue",   label: "Barbecue / grill", icon: "grill" },
+  { id: "glaciere",   label: "Glacière / sac isotherme", icon: "cooler" },
+  { id: "thermos",    label: "Thermos", icon: "thermos" },
+  { id: "plaques",         label: "Plaques de cuisson (appartement)", icon: "hob" },
+  { id: "four",            label: "Four (appartement)", icon: "oven" },
+  { id: "micro_ondes",     label: "Micro-ondes (appartement)", icon: "microwave" },
+  { id: "frigo",           label: "Réfrigérateur (appartement)", icon: "fridge" },
+  { id: "appareil_raclette", label: "Appareil à raclette", icon: "cheese" },
+  { id: "appareil_fondue",   label: "Appareil à fondue", icon: "fondue" },
+  { id: "cafetiere",       label: "Cafetière / bouilloire électrique", icon: "coffee" },
 ];
 
 /* ===== Recettes =====

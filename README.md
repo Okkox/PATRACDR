@@ -48,3 +48,7 @@ Le contenu repas est dans `food.js` :
 - `planMeals(inputs)` : plan repas + liste de courses agrégée ; `equipmentHints()` : suggestions de matériel.
 
 La check-list est indicative : vérifier toujours son matériel et les conditions réelles avant le départ.
+
+## Interface
+
+Design épuré : bannière photo, **icônes SVG fines de contour** (`icons.js`, traits 1,5 px, aucune dépendance) remplaçant les emojis dans les onglets, chips, catégories et boutons, et typographie de gamme **Futura** (pile `Futura` / `Futura LT BT` / `Century Gothic` avec solutions de repli système, sans webfont téléchargée).
