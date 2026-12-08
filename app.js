@@ -750,4 +750,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (saved && (saved.activities || []).length > 0) generate();
   if (savedVehicle) generateVehicle();
+
+  /* Installation PWA : service worker enregistré uniquement en HTTPS ou en local */
+  if ("serviceWorker" in navigator &&
+      (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 });
