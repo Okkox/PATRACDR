@@ -6,7 +6,7 @@ Application web autonome (HTML / CSS / JavaScript, aucune dépendance, aucun ser
 
 1. **Conditions d'entrée**
    - **Type d'activité** (choix multiple) : Randonnée, Trail, Escalade, Via ferrata, Alpinisme, Ski alpin, Ski de randonnée, Raquettes à neige, Canyonisme, VTT.
-   - **Lieu de pratique** : moyenne montagne, haute montagne / glacier, forêt, littoral, canyon / gorges, désert, falaise, plaine.
+   - **Lieu de pratique** : moyenne montagne, **station de ski (domaine sécurisé)**, haute montagne / glacier, forêt, littoral, canyon / gorges, désert, falaise, plaine. En station, le matériel technique superflu (crampons, piolet, cordes, harnais, DVA, peaux…) est automatiquement retiré et remplacé par les équivalents du domaine sécurisé (ex. « Skis + bâtons »).
    - **Conditions météo prévues** (choix multiple) : ensoleillé, pluie, neige, vent fort, froid (gel), chaleur, brouillard.
    - **Durée** : à la journée, bivouac (1 nuit), multi-jours en refuge / gîte.
 2. **Check-list générée** : un moteur de règles (`catalog.js`) fusionne les listes de base des activités retenues et y ajoute les éléments déclenchés par le lieu, la météo et la durée, en supprimant les doublons. Les objets sont regroupés par catégorie (vêtements, matériel technique, sécurité, eau & nourriture, divers).
@@ -23,9 +23,9 @@ Les listes sont inspirées de références outdoor : glisshop.com (séjour ski :
 ## Onglet Nourriture
 
 Second onglet dédié aux repas :
-- **Entrées** : nombre de personnes, nombre de repas (petits-déjeuners, déjeuners, dîners) et équipement de cuisson disponible (réchaud, popote, poêle, bouilloire, feu de bois, barbecue, glacière, thermos).
+- **Entrées** : nombre de personnes, nombre de repas (petits-déjeuners, déjeuners, dîners) et équipement de cuisson disponible : matériel de terrain (réchaud, popote, poêle, bouilloire, feu de bois, barbecue, glacière, thermos) **ou équipement d'appartement en station** (plaques, four, micro-ondes, réfrigérateur, appareil à raclette, appareil à fondue, cafetière).
 - **L'équipement détermine ce que vous pouvez cuisiner** : chaque recette exige un certain matériel (ex. pâtes carbonara = réchaud + popote ; salade complète = glacière ; grillades = barbecue ou feu de bois). Sans cuisson, le plan reste sur le froid (muesli, sandwich).
-- **Plan repas généré** : une recette par repas, en variant (rotation) parmi les recettes réalisables.
+- **Plan repas généré** : une recette par repas, en variant (rotation) parmi les recettes réalisables — 24 recettes, dont les repas de station : fondue savoyarde, raclette, tartiflette, lasagnes maison, poulet rôti aux légumes, pâtes bolognaises, croque-monsieur, quiche lorraine, petit-déjeuner copieux.
 - **Liste de courses** : quantités calculées par personne et par repas, agrégées sur tous les repas (g → kg, ml → L automatiquement).
 - **Suggestions** : indique le matériel à ajouter pour débloquer des recettes supplémentaires.
 

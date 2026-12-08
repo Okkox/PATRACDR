@@ -10,6 +10,13 @@ const COOKING_EQUIPMENT = [
   { id: "barbecue",   label: "🍖 Barbecue / grill" },
   { id: "glaciere",   label: "🧊 Glacière / sac isotherme" },
   { id: "thermos",    label: "🫙 Thermos" },
+  { id: "plaques",         label: "🏠 Plaques de cuisson (appartement)" },
+  { id: "four",            label: "🏠 Four (appartement)" },
+  { id: "micro_ondes",     label: "🏠 Micro-ondes (appartement)" },
+  { id: "frigo",           label: "🏠 Réfrigérateur (appartement)" },
+  { id: "appareil_raclette", label: "🧀 Appareil à raclette" },
+  { id: "appareil_fondue",   label: "🧀 Appareil à fondue" },
+  { id: "cafetiere",       label: "☕ Cafetière / bouilloire électrique" },
 ];
 
 /* ===== Recettes =====
@@ -45,6 +52,17 @@ const RECIPES = [
       ["Café / thé / chocolat en poudre", { q: 12, u: "g" }],
       ["Biscuits ou pain de mie", { q: 80, u: "g" }],
       ["Confiture / pâte à tartiner", { q: 20, u: "g" }],
+    ],
+  },
+  {
+    id: "pdj_appart", meal: "pdj", name: "Petit-déjeuner copieux (pain frais, café, jus d'orange)",
+    requires: [["cafetiere", "plaques", "micro_ondes"]],
+    per: [
+      ["Pain frais / viennoiseries", { q: 90, u: "g" }],
+      ["Beurre", { q: 10, u: "g" }],
+      ["Confiture / miel", { q: 15, u: "g" }],
+      ["Café / chocolat en poudre", { q: 12, u: "g" }],
+      ["Jus d'orange", { q: 150, u: "ml" }],
     ],
   },
   {
@@ -94,6 +112,38 @@ const RECIPES = [
       ["Soupe lyophilisée", { q: 20, u: "g" }],
       ["Pain", { q: 100, u: "g" }],
       ["Fromage", { q: 40, u: "g" }],
+    ],
+  },
+  {
+    id: "pates_bolo", meal: "midi", name: "Pâtes bolognaises",
+    requires: [["plaques"]],
+    per: [
+      ["Pâtes", { q: 110, u: "g" }],
+      ["Viande hachée", { q: 100, u: "g" }],
+      ["Coulis de tomate (brique)", { q: 100, u: "ml" }],
+      ["Oignon", { q: 30, u: "g" }],
+      ["Parmesan", { q: 15, u: "g" }],
+    ],
+  },
+  {
+    id: "croque_monsieur", meal: "midi", name: "Croque-monsieur + salade verte",
+    requires: [["four", "plaques"]],
+    per: [
+      ["Pain de mie", { q: 2, u: "p" }],
+      ["Jambon blanc", { q: 1, u: "p" }],
+      ["Emmental râpé", { q: 40, u: "g" }],
+      ["Béchamel", { q: 30, u: "ml" }],
+      ["Salade verte", { q: 50, u: "g" }],
+      ["Vinaigrette", { q: 10, u: "ml" }],
+    ],
+  },
+  {
+    id: "quiche_salade", meal: "midi", name: "Quiche lorraine + salade",
+    requires: [["four", "micro_ondes"]],
+    per: [
+      ["Quiche lorraine", { q: 150, u: "g" }],
+      ["Salade verte", { q: 50, u: "g" }],
+      ["Vinaigrette", { q: 10, u: "ml" }],
     ],
   },
   {
@@ -158,6 +208,61 @@ const RECIPES = [
     ],
   },
   {
+    id: "fondue", meal: "soir", name: "Fondue savoyarde",
+    requires: [["appareil_fondue"]],
+    per: [
+      ["Fromage à fondue (comté / beaufort / emmental)", { q: 200, u: "g" }],
+      ["Pain", { q: 250, u: "g" }],
+      ["Vin blanc sec", { q: 60, u: "ml" }],
+      ["Pommes de terre", { q: 200, u: "g" }],
+      ["Ail + muscade", { q: 5, u: "g" }],
+    ],
+  },
+  {
+    id: "raclette", meal: "soir", name: "Raclette",
+    requires: [["appareil_raclette"]],
+    per: [
+      ["Fromage à raclette", { q: 200, u: "g" }],
+      ["Pommes de terre", { q: 250, u: "g" }],
+      ["Charcuterie (jambon, viande des Grisons)", { q: 80, u: "g" }],
+      ["Cornichons + oignons grelots", { q: 30, u: "g" }],
+      ["Pain", { q: 100, u: "g" }],
+    ],
+  },
+  {
+    id: "tartiflette", meal: "soir", name: "Tartiflette",
+    requires: [["four"]],
+    per: [
+      ["Pommes de terre", { q: 250, u: "g" }],
+      ["Reblochon", { q: 125, u: "g" }],
+      ["Lardons", { q: 60, u: "g" }],
+      ["Oignons", { q: 50, u: "g" }],
+      ["Crème fraîche", { q: 20, u: "ml" }],
+      ["Vin blanc sec", { q: 30, u: "ml" }],
+    ],
+  },
+  {
+    id: "lasagnes", meal: "soir", name: "Lasagnes maison",
+    requires: [["four"]],
+    per: [
+      ["Plaques à lasagnes", { q: 80, u: "g" }],
+      ["Viande hachée", { q: 100, u: "g" }],
+      ["Coulis de tomate (brique)", { q: 100, u: "ml" }],
+      ["Béchamel", { q: 80, u: "ml" }],
+      ["Fromage râpé", { q: 20, u: "g" }],
+    ],
+  },
+  {
+    id: "poulet_legumes", meal: "soir", name: "Poulet rôti + légumes au four",
+    requires: [["four"]],
+    per: [
+      ["Cuisses de poulet", { q: 200, u: "g" }],
+      ["Pommes de terre", { q: 200, u: "g" }],
+      ["Carottes", { q: 100, u: "g" }],
+      ["Huile d'olive + herbes de Provence", { q: 10, u: "ml" }],
+    ],
+  },
+  {
     id: "grillades", meal: "soir", name: "Brochettes / grillades + semoule",
     requires: [["barbecue", "feu_bois"]],
     per: [
@@ -196,7 +301,7 @@ function planMeals(inputs) {
   ];
 
   slots.forEach((slot) => {
-    if (slot.count <= 0) return;
+    if (!slot.count || slot.count <= 0) return;
     const candidates = RECIPES.filter((r) => r.meal === slot.type && recipeAvailable(r, equipment));
     if (candidates.length === 0) {
       plan.push({ label: slot.label, count: slot.count, recipes: [] });
