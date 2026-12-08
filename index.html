@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sac Prêt — Check-list matériel avant départ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>⛰️ Sac Prêt</h1>
+    <p>Composez votre check-list de matériel et vos repas avant de partir, selon l'activité, le lieu et la météo.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="checklist" type="button" role="tab">🎒 Check-list</button>
+    <button class="tab" data-tab="food" type="button" role="tab">🍲 Nourriture</button>
+  </nav>
+
+  <main>
+    <div id="tab-checklist">
+      <section id="form-section" class="card">
+        <h2>1 · Votre sortie</h2>
+
+        <div class="field">
+          <span class="field-label">Type d'activité <em>(plusieurs choix possibles)</em></span>
+          <div id="activities" class="chips"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="place">Lieu de pratique</label>
+          <select id="place"></select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Conditions météo prévues <em>(plusieurs choix possibles)</em></span>
+          <div id="weathers" class="chips"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="duration">Durée</label>
+          <select id="duration"></select>
+        </div>
+
+        <button id="generate" class="primary">Générer la check-list</button>
+      </section>
+
+      <section id="checklist-section" class="card" hidden>
+        <div class="checklist-header">
+          <h2 id="checklist-title">2 · Votre check-list</h2>
+          <div class="actions">
+            <button id="copy-list" class="ghost" type="button">📋 Copier</button>
+            <button id="print" class="ghost" type="button">🖨️ Imprimer</button>
+            <button id="new-trip" class="ghost" type="button">↩️ Nouvelle sortie</button>
+          </div>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-text"><span id="progress-count">0/0 coché</span><strong id="progress-message" hidden>🎉 Sac prêt, bonne sortie !</strong></div>
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+
+        <div class="filter-block">
+          <input id="filter-search" type="text" placeholder="🔎 Rechercher un objet…" autocomplete="off">
+          <div id="filter-cats" class="chips"></div>
+        </div>
+
+        <div id="checklist"></div>
+        <p id="no-result" class="empty-hint" hidden>Aucun objet ne correspond au filtre.</p>
+
+        <div class="add-block">
+          <h3>Ajouter un objet personnel</h3>
+          <div class="add-row">
+            <select id="add-category"></select>
+            <input id="add-label" type="text" placeholder="Nom de l'objet…" maxlength="80">
+            <button id="add-item" class="primary" type="button">Ajouter</button>
+          </div>
+        </div>
+
+        <div class="reset-block">
+          <button id="restore-defaults" class="ghost danger" type="button">♻️ Restaurer la check-list par défaut</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="tab-food" hidden>
+      <section id="food-form" class="card">
+        <h2>🍲 Plan repas & liste de courses</h2>
+
+        <div class="field">
+          <label class="field-label" for="nb-people">Nombre de personnes</label>
+          <input type="number" id="nb-people" min="1" max="20" value="2" inputmode="numeric">
+        </div>
+
+        <div class="field">
+          <span class="field-label">Nombre de repas</span>
+          <div class="meals-grid">
+            <label>Petits-déjeuners <input type="number" id="nb-pdj" min="0" max="21" value="0" inputmode="numeric"></label>
+            <label>Déjeuners <input type="number" id="nb-midi" min="0" max="21" value="0" inputmode="numeric"></label>
+            <label>Dîners <input type="number" id="nb-soir" min="0" max="21" value="0" inputmode="numeric"></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Équipement de cuisson disponible <em>(plusieurs choix possibles)</em></span>
+          <div id="equipment" class="chips"></div>
+        </div>
+
+        <button id="generate-food" class="primary">Générer le plan repas</button>
+        <p class="empty-hint" style="margin-top:10px">L'équipement détermine ce que vous pouvez cuisiner : réchaud + popote ouvrent les plats chauds ; sans cuisson, le plan reste sur le froid.</p>
+      </section>
+
+      <section id="food-result" class="card" hidden>
+        <div class="checklist-header">
+          <h2>Votre plan repas</h2>
+          <div class="actions">
+            <button id="copy-shopping" class="ghost" type="button">📋 Copier les courses</button>
+            <button id="print-food" class="ghost" type="button">🖨️ Imprimer</button>
+          </div>
+        </div>
+
+        <div id="meal-plan"></div>
+
+        <h3 class="shopping-title">🛒 Liste de courses <span id="shopping-context" class="note-people"></span></h3>
+        <ul id="shopping-list" class="shopping-list"></ul>
+
+        <div id="equipment-hints" class="hints" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Check-list indicative : vérifiez toujours votre matériel et les conditions réelles avant le départ.</p>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="food.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
