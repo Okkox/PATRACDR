@@ -40,7 +40,16 @@ Troisième onglet dédié à la voiture et au trajet (`vehicle.js`) :
 
 ## Utilisation
 
-Ouvrir `index.html` dans un navigateur — y compris hors ligne et sur mobile. Aucune installation nécessaire.
+Ouvrir `index.html` dans un navigateur — y compris hors ligne (double-clic sur le fichier) et sur mobile. Aucune installation nécessaire.
+
+## Application installable (PWA)
+
+L'application est une PWA : `manifest.json`, service worker (`sw.js`, cache hors ligne avec revalidation en arrière-plan) et icônes générées (`assets/icon-*.png`, montagne + soleil sur fond vert sapin).
+
+- **Sur Android (Chrome)** : ouvrir l'app servie en HTTPS (par ex. GitHub Pages) → menu ⋮ → « Ajouter à l'écran d'accueil » / « Installer l'application ». Elle se lance alors en plein écran, comme une vraie app, et fonctionne sans réseau (une première visite est nécessaire pour remplir le cache).
+- **Sur iOS (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
+- **Pour un APK** : la PWA peut être empaquetée avec [PWABuilder](https://www.pwabuilder.com/) une fois hébergée en HTTPS.
+- En local (`http://localhost`) le service worker s'enregistre aussi ; en `file://` il est ignoré, mais l'app reste fonctionnelle hors ligne de façon native.
 
 ## Ajouter une activité ou des règles
 
