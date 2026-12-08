@@ -1,6 +1,6 @@
-# Sac Prêt — Check-list de matériel avant départ
+# PATRACDR Outdoor — Check-list de matériel avant départ
 
-Application web autonome (HTML / CSS / JavaScript, aucune dépendance, aucun serveur requis) qui génère une check-list de matériel personnalisée avant une sortie de plein air.
+Application web autonome (HTML / CSS / JavaScript, aucune dépendance, aucun serveur requis) qui génère une check-list de matériel personnalisée avant une sortie de plein air. Titre affiché : **PATRACDR Outdoor**.
 
 ## Fonctionnement
 
@@ -9,8 +9,8 @@ Application web autonome (HTML / CSS / JavaScript, aucune dépendance, aucun ser
    - **Lieu de pratique** : moyenne montagne, **station de ski (domaine sécurisé)**, haute montagne / glacier, forêt, littoral, canyon / gorges, désert, falaise, plaine. En station, le matériel technique superflu (crampons, piolet, cordes, harnais, DVA, peaux…) est automatiquement retiré et remplacé par les équivalents du domaine sécurisé (ex. « Skis + bâtons »).
    - **Conditions météo prévues** (choix multiple) : ensoleillé, pluie, neige, vent fort, froid (gel), chaleur, brouillard.
    - **Durée** : à la journée, bivouac (1 nuit), multi-jours en refuge / gîte.
-2. **Check-list générée** : un moteur de règles (`catalog.js`) fusionne les listes de base des activités retenues et y ajoute les éléments déclenchés par le lieu, la météo et la durée, en supprimant les doublons. Les objets sont regroupés par catégorie (vêtements, matériel technique, sécurité, eau & nourriture, divers).
-3. **Filtrage** : recherche multi-mots et filtre par catégorie directement sur la check-list générée.
+2. **Liste générée** : un moteur de règles (`catalog.js`) fusionne les listes de base des activités retenues et y ajoute les éléments déclenchés par le lieu, la météo et la durée, en supprimant les doublons. Les objets sont regroupés par catégorie (vêtements, matériel technique, sécurité, eau & nourriture, divers).
+3. **Filtrage** : recherche multi-mots et filtre par catégorie directement sur la liste générée. Le premier onglet est intitulé **Matériel**.
 4. **Personnalisation**
    - Cocher chaque objet (barre de progression et message « Sac prêt ! » à 100 %).
    - Ajouter ses propres objets dans la catégorie de son choix.

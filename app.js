@@ -148,7 +148,7 @@ function generate() {
   });
 
   const names = inputs.activities.map((id) => BASE_ACTIVITIES[id].label).join(" + ");
-  document.getElementById("checklist-title").textContent = `2 · Check-list — ${names}`;
+  document.getElementById("checklist-title").textContent = `2 · Matériel — ${names}`;
 
   document.getElementById("checklist-section").hidden = false;
   renderChecklist();
@@ -285,7 +285,7 @@ function copyList() {
     lines.push("");
   });
   navigator.clipboard.writeText(lines.join("\n")).then(
-    () => alert("Check-list copiée dans le presse-papiers."),
+    () => alert("Liste de matériel copiée dans le presse-papiers."),
     () => alert("Copie impossible dans ce navigateur.")
   );
 }
