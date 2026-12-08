@@ -290,9 +290,33 @@ const BASE_ACTIVITIES = {
   },
 };
 
-/* ===== Lieux de pratique ===== */
+/* ===== Lieux de pratique =====
+   « excludes » : mots-clés d'objets à retirer (ex. matériel technique hors domaine
+   sécurisé en station) ; « replaceWith » propose un équivalent de station. */
 const PLACES = [
   { id: "moyenne_montagne", label: "Moyenne montagne", items: [] },
+  {
+    id: "station_ski", label: "Station de ski (domaine sécurisé)",
+    items: [
+      it("divers", "Forfait de ski"),
+      it("divers", "Application de la station", "météo, pistes ouvertes, horaires des remontées"),
+    ],
+    excludes: [
+      { keyword: "crampons" },
+      { keyword: "piolet" },
+      { keyword: "corde" },
+      { keyword: "harnais" },
+      { keyword: "mouflage" },
+      { keyword: "anti-bottes" },
+      { keyword: "sangle 1 m 20" },
+      { keyword: "kit secours en crevasse" },
+      { keyword: "peaux d'ascension", replaceWith: "Skis + bâtons (domaine sécurisé)" },
+      { keyword: "peaux de rechange" },
+      { keyword: "couteaux à neige", replaceWith: "Bâtons" },
+      { keyword: "DVA" },
+      { keyword: "airbag" },
+    ],
+  },
   {
     id: "haute_montagne", label: "Haute montagne / glacier",
     items: [
@@ -458,5 +482,23 @@ function buildChecklist(inputs) {
   findRule(PLACES, inputs.place).forEach(push);
   inputs.weather.forEach((id) => findRule(WEATHERS, id).forEach(push));
   findRule(DURATIONS, inputs.duration).forEach(push);
-  return items;
+
+  const place = PLACES.find((p) => p.id === inputs.place);
+  if (!place || !Array.isArray(place.excludes)) return items;
+
+  const result = [];
+  items.forEach((item) => {
+    const rule = place.excludes.find((e) =>
+      item.label.toLowerCase().includes(e.keyword.toLowerCase())
+    );
+    if (!rule) {
+      result.push(item);
+      return;
+    }
+    if (rule.replaceWith &&
+        !result.some((i) => i.label.toLowerCase() === rule.replaceWith.toLowerCase())) {
+      result.push(it(item.cat, rule.replaceWith, "adapté au domaine sécurisé"));
+    }
+  });
+  return result;
 }
