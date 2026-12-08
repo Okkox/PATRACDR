@@ -12,7 +12,7 @@ const CATEGORIES = {
 };
 const CATEGORY_ORDER = ["textile", "technique", "securite", "nourriture", "hygiene", "transport", "divers"];
 
-function it(cat, label, note = "") { return { cat, label, note }; }
+function it(cat, label, note = "", onlyIf = null) { return { cat, label, note, onlyIf }; }
 
 /* ===== Check-lists de base par activité =====
    Sources d'inspiration : glisshop.com (séjour ski), aureliensanrey.fr (trek itinérant),
@@ -298,7 +298,7 @@ const PLACES = [
   {
     id: "station_ski", label: "Station de ski (domaine sécurisé)",
     items: [
-      it("divers", "Forfait de ski"),
+      it("divers", "Forfait de ski", "domaine sécurisé", ["ski_alpin", "ski_rando", "raquettes"]),
       it("divers", "Application de la station", "météo, pistes ouvertes, horaires des remontées"),
     ],
     excludes: [
@@ -479,7 +479,9 @@ function buildChecklist(inputs) {
     }
   };
   inputs.activities.forEach((id) => findRule(BASE_ACTIVITIES, id).forEach(push));
-  findRule(PLACES, inputs.place).forEach(push);
+  findRule(PLACES, inputs.place)
+    .filter((item) => !Array.isArray(item.onlyIf) || item.onlyIf.some((a) => inputs.activities.includes(a)))
+    .forEach(push);
   inputs.weather.forEach((id) => findRule(WEATHERS, id).forEach(push));
   findRule(DURATIONS, inputs.duration).forEach(push);
 
