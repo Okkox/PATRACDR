@@ -2,13 +2,13 @@
 
 /* ===== Catégories ===== */
 const CATEGORIES = {
-  textile:   { label: "Vêtements & protection", icon: "🧥" },
-  technique: { label: "Matériel technique",     icon: "⚙️" },
-  securite:  { label: "Sécurité & orientation", icon: "🧭" },
-  nourriture:{ label: "Eau & nourriture",       icon: "🥗" },
-  hygiene:   { label: "Hygiène & confort",      icon: "🧴" },
-  transport: { label: "Transport & documents",  icon: "🚗" },
-  divers:    { label: "Divers",                 icon: "🎒" },
+  textile:   { label: "Vêtements & protection", icon: "shirt" },
+  technique: { label: "Matériel technique",     icon: "gear" },
+  securite:  { label: "Sécurité & orientation", icon: "compass" },
+  nourriture:{ label: "Eau & nourriture",       icon: "fork" },
+  hygiene:   { label: "Hygiène & confort",      icon: "droplet" },
+  transport: { label: "Transport & documents",  icon: "car" },
+  divers:    { label: "Divers",                 icon: "bag" },
 };
 const CATEGORY_ORDER = ["textile", "technique", "securite", "nourriture", "hygiene", "transport", "divers"];
 
@@ -20,7 +20,7 @@ function it(cat, label, note = "") { return { cat, label, note }; }
 const BASE_ACTIVITIES = {
   rando: {
     label: "Randonnée",
-    icon: "🥾",
+    icon: "boot",
     items: [
       it("textile", "Chaussures de randonnée", "adaptées au terrain, montantes si difficile"),
       it("textile", "T-shirt technique respirant", "synthétique ou mérinos, pas de coton"),
@@ -56,7 +56,7 @@ const BASE_ACTIVITIES = {
   },
   trail: {
     label: "Trail",
-    icon: "🏃",
+    icon: "run",
     items: [
       it("textile", "Chaussures de trail"),
       it("textile", "T-shirt technique respirant"),
@@ -76,7 +76,7 @@ const BASE_ACTIVITIES = {
   },
   escalade: {
     label: "Escalade",
-    icon: "🧗",
+    icon: "climb",
     items: [
       it("technique", "Chaussures d'approche"),
       it("technique", "Chaussons d'escalade"),
@@ -102,7 +102,7 @@ const BASE_ACTIVITIES = {
   },
   viaferrata: {
     label: "Via ferrata",
-    icon: "🪝",
+    icon: "carabiner",
     items: [
       it("technique", "Casque"),
       it("technique", "Longe via ferrata (type Y avec absorbeur)"),
@@ -122,7 +122,7 @@ const BASE_ACTIVITIES = {
   },
   alpinisme: {
     label: "Alpinisme",
-    icon: "🏔️",
+    icon: "mountain",
     items: [
       it("textile", "Casquette ou chapeau", "soleil en altitude"),
       it("textile", "Bonnet fin sans pompon", "pour passer sous le casque"),
@@ -163,7 +163,7 @@ const BASE_ACTIVITIES = {
   },
   ski_alpin: {
     label: "Ski alpin",
-    icon: "🎿",
+    icon: "ski",
     items: [
       it("technique", "Skis + fixations + bâtons", "réglages DIN et carres vérifiés avant départ"),
       it("technique", "Chaussures de ski"),
@@ -205,7 +205,7 @@ const BASE_ACTIVITIES = {
   },
   ski_rando: {
     label: "Ski de randonnée",
-    icon: "⛷️",
+    icon: "skitour",
     items: [
       it("technique", "Skis + fixations + peaux d'ascension"),
       it("technique", "Chaussures de ski de randonnée"),
@@ -231,7 +231,7 @@ const BASE_ACTIVITIES = {
   },
   raquettes: {
     label: "Raquettes à neige",
-    icon: "❄️",
+    icon: "snowshoe",
     items: [
       it("technique", "Raquettes + bâtons"),
       it("textile", "Chaussures hiver / imperméables"),
@@ -251,7 +251,7 @@ const BASE_ACTIVITIES = {
   },
   canyon: {
     label: "Canyonisme",
-    icon: "🌊",
+    icon: "wave",
     items: [
       it("technique", "Combinaison néoprène", "5 mm si eau froide"),
       it("technique", "Cagoule + gants néoprène", "si canyon froid"),
@@ -272,7 +272,7 @@ const BASE_ACTIVITIES = {
   },
   vtt: {
     label: "VTT",
-    icon: "🚵",
+    icon: "bike",
     items: [
       it("technique", "Casque"),
       it("technique", "Gants"),
@@ -363,7 +363,7 @@ const PLACES = [
 /* ===== Météo prévue ===== */
 const WEATHERS = [
   {
-    id: "soleil", label: "☀️ Ensoleillé",
+    id: "soleil", label: "Ensoleillé", icon: "sun",
     items: [
       it("divers", "Crème solaire SPF 50+"),
       it("divers", "Lunettes de soleil"),
@@ -371,7 +371,7 @@ const WEATHERS = [
     ],
   },
   {
-    id: "pluie", label: "🌧️ Pluie",
+    id: "pluie", label: "Pluie", icon: "rain",
     items: [
       it("textile", "Veste imperméable type Gore-Tex"),
       it("textile", "Surpantalon imperméable"),
@@ -381,7 +381,7 @@ const WEATHERS = [
     ],
   },
   {
-    id: "neige", label: "🌨️ Neige",
+    id: "neige", label: "Neige", icon: "snow",
     items: [
       it("textile", "Gants chauds + bonnet"),
       it("textile", "Lunettes / masque"),
@@ -390,14 +390,14 @@ const WEATHERS = [
     ],
   },
   {
-    id: "vent", label: "💨 Vent fort",
+    id: "vent", label: "Vent fort", icon: "wind",
     items: [
       it("textile", "Coupe-vent"),
       it("textile", "Tour de cou / buff"),
     ],
   },
   {
-    id: "froid", label: "🥶 Froid (gel)",
+    id: "froid", label: "Froid (gel)", icon: "cold",
     items: [
       it("textile", "Gants chauds + bonnet"),
       it("textile", "Sous-vêtements thermiques", "mérinos ou synthétique, pas de coton"),
@@ -407,7 +407,7 @@ const WEATHERS = [
     ],
   },
   {
-    id: "chaleur", label: "🔥 Chaleur (> 25 °C)",
+    id: "chaleur", label: "Chaleur (> 25 °C)", icon: "heat",
     items: [
       it("nourriture", "Eau supplémentaire (+1 L)"),
       it("divers", "Casquette ou chapeau"),
@@ -415,7 +415,7 @@ const WEATHERS = [
     ],
   },
   {
-    id: "brouillard", label: "🌫️ Brouillard",
+    id: "brouillard", label: "Brouillard", icon: "fog",
     items: [
       it("securite", "Lampe frontale"),
       it("securite", "Carte topographique + boussole ou GPS", "visibilité réduite"),
