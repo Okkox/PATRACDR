@@ -382,7 +382,7 @@ footer {
 }
 
 @media print {
-  header, footer, .tabs, #form-section, #food-form, .checklist-header .actions, .add-block, .reset-block, .progress-block, .filter-block { display: none !important; }
+  header, footer, .tabs, #form-section, #food-form, #vehicle-form, .checklist-header .actions, .add-block, .reset-block, .progress-block, .filter-block { display: none !important; }
   body { background: #fff; }
   main { margin: 0; max-width: none; padding: 0; }
   .card { border: none; box-shadow: none; padding: 0; }
