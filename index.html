@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sac Prêt — Check-list matériel avant départ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>⛰️ Sac Prêt</h1>
+    <p>Composez votre check-list de matériel avant de partir, selon l'activité, le lieu et la météo.</p>
+  </header>
+
+  <main>
+    <section id="form-section" class="card">
+      <h2>1 · Votre sortie</h2>
+
+      <div class="field">
+        <span class="field-label">Type d'activité <em>(plusieurs choix possibles)</em></span>
+        <div id="activities" class="chips"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="place">Lieu de pratique</label>
+        <select id="place"></select>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Conditions météo prévues <em>(plusieurs choix possibles)</em></span>
+        <div id="weathers" class="chips"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="duration">Durée</label>
+        <select id="duration"></select>
+      </div>
+
+      <button id="generate" class="primary">Générer la check-list</button>
+    </section>
+
+    <section id="checklist-section" class="card" hidden>
+      <div class="checklist-header">
+        <h2 id="checklist-title">2 · Votre check-list</h2>
+        <div class="actions">
+          <button id="copy-list" class="ghost" type="button">📋 Copier</button>
+          <button id="print" class="ghost" type="button">🖨️ Imprimer</button>
+          <button id="new-trip" class="ghost" type="button">↩️ Nouvelle sortie</button>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-text"><span id="progress-count">0/0 coché</span><strong id="progress-message" hidden>🎉 Sac prêt, bonne sortie !</strong></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+
+      <div id="checklist"></div>
+
+      <div class="add-block">
+        <h3>Ajouter un objet personnel</h3>
+        <div class="add-row">
+          <select id="add-category"></select>
+          <input id="add-label" type="text" placeholder="Nom de l'objet…" maxlength="80">
+          <button id="add-item" class="primary" type="button">Ajouter</button>
+        </div>
+      </div>
+
+      <div class="reset-block">
+        <button id="restore-defaults" class="ghost danger" type="button">♻️ Restaurer la check-list par défaut</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Check-list indicative : vérifiez toujours votre matériel et les conditions réelles avant le départ.</p>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
